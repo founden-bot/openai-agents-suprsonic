@@ -1,2 +1,71 @@
 # openai-agents-suprsonic
-Official Suprsonic unified API tools for the OpenAI Agents SDK (openai-agents): Google Search, Maps, Markdown scraping, email verification, company enrichment, TTS voice, transcription, screenshots, and video tools on one API key.
+
+Give **OpenAI Agents SDK (`openai-agents`)** agents 28 live web, verification, voice, and media tools through **one API key** (`SUPRSONIC_API_KEY`).
+
+Replace 8 separate provider keys (SerpApi/Tavily, Firecrawl, ZeroBounce, People Data Labs, BuiltWith, ElevenLabs, Deepgram, ScreenshotOne) with one unified API and automatic failover ($0 on failed calls).
+
+## Install
+
+```bash
+pip install openai-agents-suprsonic openai-agents
+```
+
+Get an API key with **25 free credits** (no card required): [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=pypi&utm_medium=openai-agents-suprsonic)
+
+```bash
+export SUPRSONIC_API_KEY=omk_your_key
+```
+
+## Quickstart with OpenAI Agents SDK (`@function_tool`)
+
+```python
+import asyncio
+from agents import Agent, Runner
+from openai_agents_suprsonic import suprsonic_tools
+
+agent = Agent(
+    name="Research & Enrichment Agent",
+    instructions="Search the live web, scrape pages to Markdown, enrich company domains, and verify work emails.",
+    tools=suprsonic_tools(["search", "scrape", "enrich_company", "verify_email"]),
+)
+
+async def main():
+    result = await Runner.run(agent, "Enrich stripe.com and summarize their latest pricing page.")
+    print(result.final_output)
+
+asyncio.run(main())
+```
+
+## Hosted MCP Server Option (All 28 Tools Over Streamable HTTP)
+
+Connect directly to Suprsonic's hosted MCP server (`https://suprsonic.ai/v1/mcp`) with `MCPServerStreamableHttp`:
+
+```python
+from agents import Agent
+from agents.mcp import MCPServerStreamableHttp
+from openai_agents_suprsonic import suprsonic_mcp_params
+
+async with MCPServerStreamableHttp(params=suprsonic_mcp_params(), name="suprsonic") as server:
+    agent = Agent(name="Unified Agent", mcp_servers=[server])
+```
+
+## Pricing (Non-Expiring Packs, Plans, or Keyless Pay-Per-Call)
+
+- **Free start:** 25 free credits on email confirmation (no card required).
+- **One-time credit packs (never expire):** [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi&utm_medium=openai-agents-suprsonic), $25 Builder Pack (2,000 credits), $29 Developer Pack (2,500 credits), up to $250 Growth Pack (23,000 credits).
+- **Recurring API plans:** Pro at $29/mo with optional auto-top-up ([suprsonic.ai/plans](https://suprsonic.ai/plans)).
+- **Keyless pay-per-call (x402 / Stripe MPP):** 28 endpoints at `$0.01-$0.18/call` ([suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call)).
+
+## Also Available For
+
+- **TypeScript OpenAI Agents SDK:** `npm install openai-agents-suprsonic`
+- **Hosted MCP Server (Claude, Codex, Cursor, VS Code):** [suprsonic.ai/mcp](https://suprsonic.ai/mcp)
+- **n8n Verified Community Node:** `npm install n8n-nodes-suprsonic` ([suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n))
+- **Official Make.com App:** [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make)
+
+## Try Live (Zero Login), Starter Templates & Pricing
+
+- **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=pypi&utm_medium=openai-agents-suprsonic)
+- **Ready-to-run starter template:** [https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/openai-agents-sdk](https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/openai-agents-sdk)
+- **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused servers `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`, plus keyless x402 `/api/pay/mcp`
+- **Pricing ($0 on failed calls):** 25 free credits (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=pypi&utm_medium=openai-agents-suprsonic), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi&utm_medium=openai-agents-suprsonic), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=pypi&utm_medium=openai-agents-suprsonic).
