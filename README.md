@@ -69,3 +69,16 @@ async with MCPServerStreamableHttp(params=suprsonic_mcp_params(), name="suprsoni
 - **Ready-to-run starter template:** [https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/openai-agents-sdk](https://github.com/founden-bot/suprsonic-mcp-cookbook/tree/main/starters/openai-agents-sdk)
 - **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused servers `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`, plus keyless x402 `/api/pay/mcp`
 - **Pricing ($0 on failed calls):** 25 free credits (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=pypi&utm_medium=openai-agents-suprsonic), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi&utm_medium=openai-agents-suprsonic), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=pypi&utm_medium=openai-agents-suprsonic).
+
+
+## Zero-Copy CLI Login & Multi-Arch Docker MCP Containers
+
+- **Zero-copy terminal login (saves `~/.config/suprsonic/key`):** `uvx suprsonic login` (automatically read by `suprsonic_mcp_params()` and `suprsonic_tools()`).
+- **Official MCP Registry OCI Containers (`linux/amd64` + `linux/arm64`, 1-click browser login inside Claude/Cursor/Codex):**
+  - Full server: `docker run -i --rm suprsonicai/mcp-server`
+  - Focused servers: `suprsonicai/web-mcp-server`, `suprsonicai/video-mcp-server`, `suprsonicai/voice-mcp-server`, `suprsonicai/enrichment-mcp-server`
+- **1-Click Stripe Funding (failed calls always cost $0):**
+  - [$9 Starter Pack (500 non-expiring credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=openai-agents-suprsonic)
+  - [$29 Developer Pack (2,500 non-expiring credits)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=github&utm_medium=openai-agents-suprsonic)
+  - [Start Pro 7-day free trial ($29/mo, 2,000 cr/mo)](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup)
+  - [$290 Pro Annual Pass (24,000 non-expiring credits, save $58)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=openai-agents-suprsonic)

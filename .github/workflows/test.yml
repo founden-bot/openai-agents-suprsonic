@@ -3,18 +3,17 @@ name: Tests
 on:
   push:
     branches: [main]
-  pull_request:
-
-permissions:
-  contents: read
+  workflow_dispatch:
 
 jobs:
-  tests:
+  pytest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q -e . pytest
-      - run: pytest -q
+      - run: |
+          pip install -q pytest suprsonic
+          pip install -q -e .
+          pytest -q
