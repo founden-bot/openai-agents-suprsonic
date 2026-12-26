@@ -6,6 +6,7 @@ import json
 import os
 from collections.abc import Callable, Sequence
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Any
 
 from suprsonic import Suprsonic
@@ -46,7 +47,7 @@ def suprsonic_callables(
     funcs = make_tool_functions(client=sdk, base_url=base_url, client_name=CLIENT_NAME)
 
     def suprsonic_call(capability: str, params_json: str = "{}") -> str:
-        """Call any of Suprsonic's 28 unified API capabilities by name (such as invoice-parse, documents, bg-remove, file-convert, sound-generate, research, video-clip, ad-breakdown, or code-execute).
+        """Call any of Suprsonic's 28 unified API capabilities by name (such as invoice-parse, documents, bg-remove, file-convert, sound-generate, phone-verify, video-clip, ad-breakdown, or code-execute).
 
         Args:
             capability: Suprsonic capability slug (see https://suprsonic.ai/apis).
@@ -118,26 +119,25 @@ def suprsonic_tools(
     return [function_tool(fn) for fn in _select_funcs(only, api_key, client=client, base_url=base_url)]
 
 
+def _saved_key() -> str:
+    try:
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        return (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        return ""
+
+
 def suprsonic_mcp_params(
     api_key: str | None = None,
     *,
     url: str = SUPRSONIC_MCP_URL,
 ) -> dict[str, Any]:
     """Return params dict for openai-agents MCPServerStreamableHttp(params=...) using Suprsonic's hosted 28-tool MCP server."""
-    saved = ""
-    if not (api_key or os.environ.get("SUPRSONIC_API_KEY")):
-        cfg_root = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
-        try:
-            with open(os.path.join(cfg_root, "suprsonic", "key"), encoding="utf-8") as fh:
-                saved = fh.read().strip()
-        except OSError:
-            saved = ""
-    key = (api_key or os.environ.get("SUPRSONIC_API_KEY") or saved).strip()
+    key = (api_key or os.environ.get("SUPRSONIC_API_KEY") or _saved_key()).strip()
     if not key:
         raise ValueError(
-            "Pass api_key='omk_...', set SUPRSONIC_API_KEY, or run `uvx suprsonic login` "
-            f"(25 free credits, no card: {SUPRSONIC_KEY_URL}&lang=mcp | "
-            "Pro $29/mo 7-day trial: https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup)."
+            "Run `uvx suprsonic login` (25 free credits, no card, saves ~/.config/suprsonic/key), "
+            f"pass api_key='omk_...', or set SUPRSONIC_API_KEY ({SUPRSONIC_KEY_URL})."
         )
     return {
         "url": url,
